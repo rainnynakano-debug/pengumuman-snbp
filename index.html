@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Pengumuman Hasil Seleksi SNBP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Pengumuman Hasil Seleksi</h1>
+    <h2>SNBP Tahun 2026</h2>
+
+    <div class="card">
+        <p>Masukkan Nomor Pendaftaran Anda</p>
+
+        <input type="text" id="noDaftar" placeholder="Nomor Pendaftaran">
+        <button onclick="cekKelulusan()">Cek Hasil</button>
+
+        <div id="hasil"></div>
+    </div>
+
+    <footer>
+        © 2026 Panitia SNBP | Semua Hak Dilindungi Oleh akuch
+    </footer>
+</div>
+
+<script>
+function cekKelulusan() {
+    const nomor = document.getElementById("noDaftar").value;
+    const hasil = document.getElementById("hasil");
+
+    // DATA SISWA
+    const dataSiswa = {
+        "A1I125028": {
+            nama: "SAFIRA MAHARANI",
+            sekolah: "SMA Negeri 2 Kendari",
+            status: "LULUS"
+        },
+        "A1I125041": {
+            nama: "AZZAHRA AINUN",
+            sekolah: "SMA Negeri 5 Kendari",
+            status: "LULUS"
+        },
+        "A1I125015": {
+            nama: "LUTFIANA ULFA",
+            sekolah: "SMA Negeri 4 Kendari",
+            status: "LULUS"
+        }
+    };
+
+    if (nomor === "") {
+        hasil.innerHTML = "<p class='peringatan'>Nomor pendaftaran tidak boleh kosong!</p>";
+        return;
+    }
+
+    if (dataSiswa[nomor]) {
+        const siswa = dataSiswa[nomor];
+
+        if (siswa.status === "LULUS") {
+            hasil.innerHTML = `
+                <div class="lulus">
+                    <h3>SELAMAT!</h3>
+                    <p><strong>Nama:</strong> ${siswa.nama}</p>
+                    <p><strong>Sekolah:</strong> ${siswa.sekolah}</p>
+                    <p>Status: <strong>${siswa.status}</strong></p>
+                </div>
+            `;
+        } else {
+            hasil.innerHTML = `
+                <div class="tidak-lulus">
+                    <h3>MOHON MAAF</h3>
+                    <p><strong>Nama:</strong> ${siswa.nama}</p>
+                    <p><strong>Sekolah:</strong> ${siswa.sekolah}</p>
+                    <p>Status: <strong>${siswa.status}</strong></p>
+                </div>
+            `;
+        }
+
+    } else {
+        hasil.innerHTML = `
+            <div class="tidak-lulus">
+                <h3>DATA TIDAK DITEMUKAN</h3>
+                <p>Nomor pendaftaran tidak terdaftar.</p>
+            </div>
+        `;
+    }
+}
+</script>
+
+</body>
+</html>
